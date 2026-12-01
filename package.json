@@ -1,0 +1,34 @@
+{
+  "name": "nexofactura",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NexoFactura — sistema de facturación full stack: Fastify, SQLite, React 19 y TypeScript.",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:web": "npm --workspace web run dev",
+    "build": "npm --workspace server run build && npm --workspace web run build",
+    "start": "npm --workspace server run start",
+    "test": "npm --workspace server run test && npm --workspace web run test",
+    "e2e": "npm --workspace web run e2e",
+    "screenshots": "npm --workspace web run screenshots",
+    "typecheck": "npm --workspace server run typecheck && npm --workspace web run typecheck",
+    "db:seed": "npm --workspace server run db:seed",
+    "db:reset": "npm --workspace server run db:reset"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "author": "Jonneider Almeida",
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
